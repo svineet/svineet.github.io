@@ -55,16 +55,11 @@ went through the startup founding journey.&lt;/p&gt;</description>
       <link>https://svineet.com/about/</link>
       <pubDate>Tue, 31 Dec 2024 00:00:00 +0530</pubDate>
       <guid>https://svineet.com/about/</guid>
-      <description>&lt;p&gt;Hey there fellow internet traveller. I&amp;rsquo;m Sukuru Sai Vineet, an engineer by profession from India.&lt;/p&gt;
-&lt;p&gt;More about my professional life in &lt;a href=&#34;https://svineet.com/assets/sai-vineet-cv.pdf&#34;&gt;my CV&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;I like startups, AI, motorcycles, travelling, coffee, reading (a lot), and making cool things.
-A bit of psychology sometimes too, the Jungian kind.&lt;/p&gt;
-&lt;p&gt;You can email me at &lt;a href=&#34;mailto:saivineet89@gmail.com&#34;&gt;saivineet89@gmail.com&lt;/a&gt;, or send me a tweet (Xeet?) at &lt;a href=&#34;https://twitter.com/SaiVineet2&#34;&gt;@SaiVineet2&lt;/a&gt;
-Always up to chat with cool people!&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;the good traveller has no fixed plans, and is not intent on arriving
-- Lao Tzu&lt;/p&gt;
-&lt;/blockquote&gt;</description>
+      <description>&lt;p&gt;Hey there, fellow internet traveller. I’m Vineet. I live in San Francisco and like making cool things. Lately that’s &lt;a href=&#34;https://svineet.com/post/tomorrow/&#34;&gt;Tomorrow&lt;/a&gt; and &lt;a href=&#34;https://github.com/svineet/harness-bench&#34;&gt;Harness Bench&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;I like startups, AI, motorcycles, travelling, coffee, and reading (a lot).&lt;/p&gt;
+&lt;p&gt;Here’s &lt;a href=&#34;https://svineet.com/assets/sai-vineet-cv.pdf&#34;&gt;my CV&lt;/a&gt;. You can &lt;a href=&#34;mailto:saivineet89@gmail.com&#34;&gt;email me&lt;/a&gt; or find me at &lt;a href=&#34;https://x.com/SaiVineet2&#34;&gt;@SaiVineet2&lt;/a&gt;. Always up to chat with cool people!&lt;/p&gt;
+
+&lt;small class=&#34;about-site-credit&#34;&gt;Site upkeep by &lt;a href=&#34;https://svineet.com/post/tomorrow/&#34;&gt;Tomorrow&lt;/a&gt;.&lt;/small&gt;</description>
     </item>
     <item>
       <title>Projects</title>
@@ -73,7 +68,7 @@ Always up to chat with cool people!&lt;/p&gt;
       <guid>https://svineet.com/portfolio/</guid>
       <description>&lt;p&gt;Some things I&amp;rsquo;ve built for learning, utility, and fun.&lt;/p&gt;
 &lt;h2 id=&#34;ai--agents&#34;&gt;AI &amp;amp; Agents&lt;/h2&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://svineet.com/post/tomorrow/&#34;&gt;Tomorrow&lt;/a&gt;&lt;/strong&gt;: My personal AI companion across a Mac voice app, Telegram, and a Stack Chan desk robot. Its private Hub keeps projects, notes, and agent work in one place.&lt;/p&gt;
+&lt;p&gt;&lt;img class=&#34;page-title-icon page-title-icon-inline&#34; src=&#34;https://svineet.com/assets/tomorrow/tomorrow-icon.png&#34; alt=&#34;&#34; decoding=&#34;async&#34;&gt; &lt;strong&gt;&lt;a href=&#34;https://svineet.com/post/tomorrow/&#34;&gt;Tomorrow&lt;/a&gt;&lt;/strong&gt;: My personal AI companion across a Mac voice app, Telegram, and a Stack Chan desk robot. Its private Hub keeps projects, notes, and agent work in one place.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://github.com/svineet/harness-bench&#34;&gt;Harness Bench&lt;/a&gt;&lt;/strong&gt; — Open-source workbench for creating, observing, analysing, and auto-improving agent harnesses. A harness = prompt + tools + skills + environment sandbox + scorecards. The coding agent (Claude Code) IS the runtime; Harness Bench extends it via MCP tools and guides it via skills. Python, FastAPI, React.&lt;/p&gt;</description>
     </item>
     <item>
