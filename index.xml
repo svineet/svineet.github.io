@@ -57,7 +57,7 @@ went through the startup founding journey.&lt;/p&gt;</description>
       <guid>https://svineet.com/about/</guid>
       <description>&lt;p&gt;Hey there, fellow internet traveller. I’m Vineet. I live in San Francisco and like making cool things. Lately that’s &lt;a href=&#34;https://svineet.com/post/tomorrow/&#34;&gt;Tomorrow&lt;/a&gt; and &lt;a href=&#34;https://github.com/svineet/harness-bench&#34;&gt;Harness Bench&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;I like startups, AI, motorcycles, travelling, coffee, and reading (a lot).&lt;/p&gt;
-&lt;p&gt;Here’s &lt;a href=&#34;https://svineet.com/assets/sai-vineet-cv.pdf&#34;&gt;my CV&lt;/a&gt;. You can &lt;a href=&#34;mailto:saivineet89@gmail.com&#34;&gt;email me&lt;/a&gt; or find me at &lt;a href=&#34;https://x.com/SaiVineet2&#34;&gt;@SaiVineet2&lt;/a&gt;. Always up to chat with cool people!&lt;/p&gt;
+&lt;p&gt;Here’s &lt;span class=&#34;cv-responsive-link&#34;&gt;&lt;a class=&#34;cv-wide-link&#34; href=&#34;https://svineet.com/cv/&#34;&gt;my CV&lt;/a&gt;&lt;a class=&#34;cv-phone-link&#34; href=&#34;https://svineet.com/assets/sai-vineet-cv.pdf&#34; download aria-label=&#34;my CV (download PDF)&#34;&gt;my CV&lt;/a&gt;&lt;/span&gt;. You can &lt;a href=&#34;mailto:saivineet89@gmail.com&#34;&gt;email me&lt;/a&gt; or find me at &lt;a href=&#34;https://x.com/SaiVineet2&#34;&gt;@SaiVineet2&lt;/a&gt;. Always up to chat with cool people!&lt;/p&gt;
 
 &lt;small class=&#34;about-site-credit&#34;&gt;Site upkeep by &lt;a href=&#34;https://svineet.com/post/tomorrow/&#34;&gt;&lt;img class=&#34;page-title-icon&#34; src=&#34;https://svineet.com/assets/tomorrow/tomorrow-icon-hd.jpg&#34; alt=&#34;&#34; decoding=&#34;async&#34;&gt;&lt;span&gt;Tomorrow&lt;/span&gt;&lt;/a&gt;.&lt;/small&gt;</description>
     </item>
@@ -68,8 +68,8 @@ went through the startup founding journey.&lt;/p&gt;</description>
       <guid>https://svineet.com/portfolio/</guid>
       <description>&lt;p&gt;Some things I&amp;rsquo;ve built for learning, utility, and fun.&lt;/p&gt;
 &lt;h2 id=&#34;ai--agents&#34;&gt;AI &amp;amp; Agents&lt;/h2&gt;
-&lt;p&gt;&lt;img class=&#34;page-title-icon page-title-icon-inline&#34; src=&#34;https://svineet.com/assets/tomorrow/tomorrow-icon-hd.jpg&#34; alt=&#34;&#34; decoding=&#34;async&#34;&gt; &lt;strong&gt;&lt;a href=&#34;https://svineet.com/post/tomorrow/&#34;&gt;Tomorrow&lt;/a&gt;&lt;/strong&gt;: My personal AI companion across a Mac voice app, Telegram, and a Stack Chan desk robot. Its private Hub keeps projects, notes, and agent work in one place.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://github.com/svineet/harness-bench&#34;&gt;Harness Bench&lt;/a&gt;&lt;/strong&gt; — Open-source workbench for creating, observing, analysing, and auto-improving agent harnesses. A harness = prompt + tools + skills + environment sandbox + scorecards. The coding agent (Claude Code) IS the runtime; Harness Bench extends it via MCP tools and guides it via skills. Python, FastAPI, React.&lt;/p&gt;</description>
+&lt;p&gt;&lt;img class=&#34;page-title-icon page-title-icon-inline&#34; src=&#34;https://svineet.com/assets/tomorrow/tomorrow-icon-hd.jpg&#34; alt=&#34;&#34; decoding=&#34;async&#34;&gt; &lt;strong&gt;&lt;a href=&#34;https://svineet.com/post/tomorrow/&#34;&gt;Tomorrow&lt;/a&gt;&lt;/strong&gt; &lt;time class=&#34;project-date&#34; datetime=&#34;2026-11&#34;&gt;Nov 2026&lt;/time&gt;: My personal AI companion across a Mac voice app, Telegram, and a Stack Chan desk robot. Its private Hub keeps projects, notes, and agent work in one place.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://github.com/svineet/harness-bench&#34;&gt;Harness Bench&lt;/a&gt;&lt;/strong&gt; &lt;time class=&#34;project-date&#34; datetime=&#34;2026-04&#34;&gt;Apr 2026&lt;/time&gt; — Open-source workbench for creating, observing, analysing, and auto-improving agent harnesses. A harness = prompt + tools + skills + environment sandbox + scorecards. The coding agent (Claude Code) IS the runtime; Harness Bench extends it via MCP tools and guides it via skills. Python, FastAPI, React.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Migrating the website</title>
@@ -123,6 +123,13 @@ with the same name.&lt;/p&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>CV</title>
+      <link>https://svineet.com/cv/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://svineet.com/cv/</guid>
+      <description>Public CV of Sai Vineet Sukuru.</description>
     </item>
   </channel>
 </rss>

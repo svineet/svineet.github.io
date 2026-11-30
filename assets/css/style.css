@@ -25,7 +25,7 @@
 :root {
     --site-sans: "Inter", system-ui, -apple-system, sans-serif;
     --site-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-    --notebook-width: 870px;
+    --main-width: 870px;
     --site-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
     --type-display: clamp(2rem, 5.4vw, 3rem);
     --type-section: clamp(1.375rem, 3.5vw, 1.75rem);
@@ -286,7 +286,7 @@ body:not(.dark) {
     line-height: 1.68;
 }
 .post-single :is(.post-content, .tomorrow-article) > :is(p, ol, ul, dl, blockquote) {
-    max-width: 65ch;
+    max-width: 76ch;
 }
 .journal-post .tomorrow-article > p:first-of-type,
 .post-single:not(.journal-post) .post-content > p:first-child {
@@ -311,11 +311,6 @@ body:not(.dark) {
     line-height: 1.55;
 }
 .post-content .diagram-label { font-family: var(--site-sans); }
-
-/* Use the extra width for navigation and entries, not for longer prose lines. */
-.main:has(> .notebook-home, > .post-entry, > .archive-year) {
-    max-width: calc(var(--notebook-width) + var(--gap) * 2);
-}
 
 .notebook-mast {
     margin-block: clamp(2.1rem, 5.6vw, 3.85rem) clamp(1.9rem, 4.1vw, 2.75rem);
@@ -507,8 +502,8 @@ nav.notebook-more { display: flex; flex-wrap: wrap; gap: 1rem; }
 /* Fixed outline in the reading gutter. Wide screens also open on hover. */
 @media (min-width: 650px) and (min-height: 481px), (min-width: 650px) and (pointer: fine) {
     .section-rail {
-        --rail-edge: clamp(16px, 2vw, 32px);
-        --rail-width: min(244px, calc((100vw - var(--main-width)) / 2 - var(--rail-edge) - 34px));
+        --rail-edge: clamp(8px, calc((100vw - 1240px) / 4), 24px);
+        --rail-width: min(244px, calc((100vw - var(--main-width)) / 2 - var(--rail-edge) - 29px));
         --rail-top: clamp(5rem, 43vh, calc(100vh - 13rem));
         position: fixed;
         inset-block-start: var(--rail-top);
@@ -633,7 +628,7 @@ nav.notebook-more { display: flex; flex-wrap: wrap; gap: 1rem; }
         transform: translateX(-4px);
     }
 }
-@media (650px <= width < 70rem) and (min-height: 481px), (650px <= width < 70rem) and (pointer: fine) {
+@media (650px <= width < 77.5rem) and (min-height: 481px), (650px <= width < 77.5rem) and (pointer: fine) {
     .main:has(> .journal-post .section-rail:not([hidden])) {
         padding-inline-start: max(var(--gap), 36px);
     }
@@ -730,7 +725,7 @@ button#theme-toggle:focus-visible {
     align-items: center;
     column-gap: clamp(1rem, 2.8vw, 2rem);
     min-height: var(--header-height);
-    max-width: calc(var(--notebook-width) + 2 * var(--gap));
+    max-width: calc(var(--main-width) + 2 * var(--gap));
     padding-inline: var(--gap);
     line-height: 1.35;
 }
@@ -836,4 +831,68 @@ button#theme-toggle:focus-visible {
         from { opacity: .4; transform: translateY(-3px); }
         to { opacity: 1; transform: translateY(0); }
     }
+}
+
+/* Public CV: one-tap PDF on phones, embedded reading view on wider devices. */
+.cv-phone-link,
+.folio-nav #menu .cv-phone-link { display: none; }
+
+.cv-page .post-header { margin-block-end: 1.125rem; }
+.cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-block: 0 1rem;
+}
+.cv-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .5rem .85rem;
+    border: 1px solid var(--tertiary);
+    border-radius: var(--radius);
+    color: var(--primary);
+    font-size: .875rem;
+    font-weight: 550;
+}
+@media (hover: hover) and (pointer: fine) {
+    .cv-actions a:hover { background-color: color-mix(in srgb, var(--primary) 7%, transparent); }
+}
+.cv-actions a:focus-visible,
+.cv-preview iframe:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+.cv-preview iframe {
+    display: block;
+    width: 100%;
+    height: 76vh;
+    height: clamp(30rem, 76dvh, 58rem);
+    border: 1px solid var(--tertiary);
+    border-radius: var(--radius);
+    background: var(--entry);
+}
+.cv-preview[hidden] { display: none; }
+.cv-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+@media (width < 650px), (max-height: 480px) and (pointer: coarse) {
+    .cv-wide-link,
+    .cv-actions .cv-wide-link,
+    .folio-nav #menu .cv-wide-link { display: none; }
+    .cv-phone-link { display: inline; }
+    .folio-nav #menu .cv-phone-link { display: flex; }
+    .cv-preview { display: none; }
+}
+
+.project-date {
+    display: inline-block;
+    vertical-align: .12em;
+    margin-inline-start: .3em;
+    color: var(--secondary);
+    font: 500 .72rem/1.5 var(--site-sans);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
