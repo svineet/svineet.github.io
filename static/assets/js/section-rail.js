@@ -8,7 +8,6 @@
     const button = rail.querySelector("button");
     const panel = rail.querySelector(".section-rail-panel");
     const list = panel.querySelector("ol");
-    const track = rail.querySelector(".section-rail-marks");
     const baseLevel = Math.min(...sections.map((heading) => Number(heading.tagName[1])));
     const items = sections.map((section) => {
         const item = document.createElement("li");
@@ -16,51 +15,79 @@
         const heading = section.cloneNode(true);
         heading.querySelectorAll("a.anchor").forEach((anchor) => anchor.remove());
         link.href = "#" + encodeURIComponent(section.id);
-        link.textContent = heading.textContent.trim();
+        const label = document.createElement("span");
+        label.className = "section-rail-text";
+        label.textContent = heading.textContent.trim();
+        link.title = label.textContent;
+        const mark = document.createElement("span");
+        mark.className = "section-rail-mark";
+        mark.setAttribute("aria-hidden", "true");
         item.append(link);
         list.append(item);
-        const mark = document.createElement("span");
         const depth = Math.min(2, Number(section.tagName[1]) - baseLevel);
         item.style.setProperty("--rail-depth", depth);
-        mark.style.setProperty("--rail-depth", depth);
-        track.append(mark);
+        link.append(mark, label);
         return { link, mark };
     });
+    rail.style.setProperty("--rail-hit-height", Math.max(44, 24 + Math.min(items.length, 18) * 9) + "px");
     rail.hidden = false;
 
-    const desktop = matchMedia("(min-width: 75rem)");
+    const desktop = matchMedia("(min-width: 70rem)");
+    const fine = matchMedia("(hover: hover) and (pointer: fine)");
+    function measureMarks() {
+        if (!desktop.matches) return;
+        items.forEach(({ link, mark }, index) => {
+            const centered = link.offsetTop + link.offsetHeight / 2;
+            mark.style.setProperty("--rail-offset", (15 + index * 9 - centered) + "px");
+        });
+    }
+    measureMarks();
+    const observer = new ResizeObserver(measureMarks);
+    observer.observe(list);
     let hovered = false;
+    let leaveTimer;
     let pinned = false;
     let expanded = false;
     function render() {
         expanded = pinned || hovered;
         button.setAttribute("aria-expanded", String(expanded));
         panel.inert = !expanded;
+        if (!expanded) list.scrollTop = 0;
     }
     function close(returnFocus = false) {
         if (returnFocus) button.focus({ preventScroll: true });
+        clearTimeout(leaveTimer);
         hovered = pinned = false;
         render();
     }
     rail.addEventListener("pointerenter", (event) => {
-        if (desktop.matches && event.pointerType === "mouse") {
+        clearTimeout(leaveTimer);
+        rail.removeAttribute("data-instant");
+        if (desktop.matches && fine.matches && event.pointerType === "mouse") {
             hovered = true;
             render();
         }
     });
     rail.addEventListener("pointerleave", () => {
-        hovered = false;
-        if (panel.contains(document.activeElement)) pinned = true;
-        render();
+        if (!hovered) return;
+        leaveTimer = setTimeout(() => {
+            hovered = false;
+            if (panel.contains(document.activeElement)) pinned = true;
+            render();
+        }, 75);
     });
-    button.addEventListener("click", () => {
+    button.addEventListener("click", (event) => {
+        rail.toggleAttribute("data-instant", event.detail === 0);
         if (pinned) close();
         else {
             pinned = true;
             render();
         }
     });
-    desktop.addEventListener("change", () => close(panel.contains(document.activeElement)));
+    desktop.addEventListener("change", () => {
+        close(panel.contains(document.activeElement));
+        measureMarks();
+    });
     document.addEventListener("pointerdown", (event) => {
         if (expanded && !rail.contains(event.target)) close();
     });
@@ -96,11 +123,9 @@
         if (current === active) return;
         if (active >= 0) {
             items[active].link.removeAttribute("aria-current");
-            items[active].mark.classList.remove("is-current");
         }
         if (current >= 0) {
             items[current].link.setAttribute("aria-current", "location");
-            items[current].mark.classList.add("is-current");
         }
         active = current;
     }

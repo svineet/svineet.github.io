@@ -177,20 +177,23 @@ body {
     color: var(--secondary);
 }
 
-/* Post outline inspired by Notion and the Hub. Only floats when there is room in the gutter. */
+/* Both rail states use the same heading links and marks. */
 .section-rail {
-    --rail-duration: 160ms;
+    --rail-duration: 150ms;
     --rail-ease: cubic-bezier(.23, 1, .32, 1);
     margin: 0 0 1.65rem;
-    font: 500 .875rem/1.35 "Fira Sans", system-ui, sans-serif;
+    font: 500 .875rem/1.4 "Fira Sans", system-ui, sans-serif;
     color: var(--secondary);
 }
+.section-rail[data-instant] {
+    --rail-duration: 0ms;
+}
 .section-rail-toggle {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: .55rem;
+    gap: .6rem;
     min-height: 44px;
-    padding: .45rem .7rem;
+    padding: .45rem .75rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--theme);
@@ -209,62 +212,75 @@ body {
 .section-rail-toggle[aria-expanded="true"]::after {
     transform: translateY(1px) rotate(225deg);
 }
-.section-rail-marks,
-.section-rail-panel > p,
-.section-rail-panel[inert] {
+.section-rail-panel[inert],
+.section-rail-mark {
     display: none;
 }
 .section-rail-panel ol {
-    padding: 0;
-    margin: 0;
     list-style: none;
+    margin: 0;
+    padding: 0;
 }
 .section-rail-panel {
     margin-top: .4rem;
-    padding: .4rem;
+    padding: 6px;
     border: 1px solid var(--border);
     border-radius: 10px;
     background: var(--theme);
 }
 .section-rail-panel a {
-    display: block;
-    padding: .55rem .6rem;
-    padding-inline-start: calc(.6rem + .6rem * var(--rail-depth, 0));
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 10px;
+    padding-inline-start: calc(10px + 8px * var(--rail-depth, 0));
     border-radius: 5px;
     color: inherit;
 }
-.section-rail-panel a:hover,
-.section-rail-panel a:focus-visible,
-.section-rail-panel a[aria-current] {
-    background: var(--code-bg);
-    color: var(--primary);
+.section-rail-toggle:focus-visible,
+.section-rail-panel a:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: -2px;
 }
 .section-rail-panel a[aria-current] {
-    font-weight: 650;
+    background-color: var(--code-bg);
+    color: var(--primary);
+}
+@media (hover: hover) and (pointer: fine) {
+    .section-rail-panel a:hover {
+        background-color: var(--code-bg);
+        color: var(--primary);
+    }
 }
 .post-single:has(.section-rail:not([hidden])) .post-content :is(h1, h2, h3, h4, h5, h6)[id] {
     scroll-margin-block-start: 3rem;
 }
 
-@media (min-width: 75rem) {
+@media (min-width: 70rem) {
     .section-rail {
+        --rail-edge: clamp(16px, 2vw, 32px);
+        --rail-width: min(244px, calc((100vw - var(--main-width)) / 2 - var(--rail-edge) - 34px));
+        --rail-top: clamp(5rem, 43vh, calc(100vh - 13rem));
         position: fixed;
-        top: 50%;
-        inset-inline-start: max(12px, calc((100vw - var(--main-width)) / 2 - 234px));
-        transform: translateY(-50%);
+        inset-block-start: var(--rail-top);
+        inset-inline-start: var(--rail-edge);
         z-index: 4;
+        width: 44px;
+        height: min(var(--rail-hit-height), calc(100vh - var(--rail-top) - 16px));
         margin: 0;
     }
     .section-rail-toggle {
-        min-width: 44px;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        padding: 0;
         border: 0;
-        padding: 9px 11px;
         background: transparent;
-        transition: background var(--rail-duration) var(--rail-ease);
     }
-    .section-rail-toggle:hover,
     .section-rail-toggle[aria-expanded="true"] {
-        background: var(--code-bg);
+        pointer-events: none;
     }
     .section-rail-toggle::after {
         display: none;
@@ -277,51 +293,99 @@ body {
         clip-path: inset(50%);
         white-space: nowrap;
     }
-    .section-rail-marks {
-        display: grid;
-        justify-items: start;
-        gap: 7px;
-    }
-    .section-rail-marks span {
-        width: calc(20px - 5px * var(--rail-depth, 0));
-        margin-inline-start: calc(5px * var(--rail-depth, 0));
-        height: 2px;
-        border-radius: 2px;
-        background: var(--tertiary);
-        transition: background var(--rail-duration) var(--rail-ease);
-    }
-    .section-rail-marks span.is-current {
-        background: var(--primary);
-    }
     .section-rail-panel,
     .section-rail-panel[inert] {
         display: block;
         position: absolute;
-        inset-inline-start: 38px;
-        top: 50%;
-        width: 180px;
-        max-height: min(60vh, 26rem);
-        overflow: auto;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        width: var(--rail-width);
+        max-height: calc(100vh - var(--rail-top) - 16px);
         margin: 0;
-        box-shadow: 0 8px 26px rgb(0 0 0 / .09);
-        transform: translate(0, -50%);
-        transition: opacity var(--rail-duration) var(--rail-ease), transform var(--rail-duration) var(--rail-ease);
+        padding: 8px;
+        border-color: transparent;
+        background: transparent;
+        isolation: isolate;
+    }
+    .section-rail-panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border: 1px solid var(--border);
+        border-radius: inherit;
+        background: var(--entry);
+        opacity: 1;
+        transform: none;
+        transform-origin: left center;
+        transition: opacity var(--rail-duration) var(--rail-ease),
+                    transform var(--rail-duration) var(--rail-ease);
+        pointer-events: none;
+    }
+    .section-rail-panel ol {
+        position: relative;
+        max-height: calc(100vh - var(--rail-top) - 34px);
+        overflow: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
     }
     .section-rail-panel[inert] {
-        opacity: 0;
         pointer-events: none;
-        transform: translate(-5px, -50%);
     }
-    .section-rail-panel > p {
+    .section-rail-panel[inert] ol {
+        scrollbar-width: none;
+    }
+    .section-rail-panel[inert]::before {
+        opacity: 0;
+        transform: translateX(-4px) scaleX(.96);
+    }
+    .section-rail-panel a {
+        position: relative;
+        min-height: 30px;
+        padding: 6px 8px;
+        padding-inline-start: calc(8px + 5px * var(--rail-depth, 0));
+        font-size: .8rem;
+    }
+    .section-rail-panel[inert] a {
+        background-color: transparent;
+    }
+    .section-rail-mark {
         display: block;
-        padding: .52rem .6rem .35rem;
-        font-size: .68rem;
-        text-transform: uppercase;
-        letter-spacing: .09em;
+        position: absolute;
+        inset-inline-start: calc(8px + 5px * var(--rail-depth, 0));
+        top: calc(50% - 1px);
+        width: calc(20px - 5px * var(--rail-depth, 0));
+        height: 2px;
+        border-radius: 1px;
+        background: currentColor;
+        opacity: 0;
+        transform-origin: left center;
+        transform: scaleX(.55);
+        transition: transform var(--rail-duration) var(--rail-ease), opacity var(--rail-duration) ease;
+    }
+    .section-rail-panel[inert] .section-rail-mark {
+        opacity: .55;
+        transform: translateY(var(--rail-offset));
+    }
+    .section-rail-panel[inert] a[aria-current] .section-rail-mark {
+        color: var(--primary);
+        opacity: 1;
+    }
+    .section-rail-text {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        opacity: 1;
+        transform: none;
+        transition: opacity var(--rail-duration) var(--rail-ease),
+                    transform var(--rail-duration) var(--rail-ease);
+    }
+    .section-rail-panel[inert] .section-rail-text {
+        opacity: 0;
+        transform: translateX(-4px);
     }
 }
 @media (prefers-reduced-motion: reduce) {
     .section-rail {
-        --rail-duration: 0s;
+        --rail-duration: 0ms;
     }
 }
