@@ -45,7 +45,7 @@
             {{- $label_text := (site.Params.label.text | default site.Title) }}
             {{- if site.Title }}
             <a href="{{ "" | absLangURL }}" accesskey="h" title="{{ $label_text }} (Alt + H)">
-                {{- if eq $label_text "svineet.log" -}}svineet<span>.log</span>{{- else -}}{{- $label_text -}}{{- end -}}
+                {{- $label_text -}}
             </a>
             {{- end }}
         </div>

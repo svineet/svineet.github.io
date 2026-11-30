@@ -57,7 +57,7 @@ params:
     safari_pinned_tab: "<link / abs url>"
 
   label:
-    text: "svineet.log"
+    text: "svineet"
     icon: /apple-touch-icon.png
     iconHeight: 35
 

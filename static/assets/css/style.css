@@ -167,6 +167,50 @@ body:not(.dark) {
 .post-header {
     margin-block: clamp(1.5rem, 4vw, 2.5rem) clamp(1.55rem, 4.5vw, 2.5rem);
 }
+/* Inline contents on pages such as Projects, separate from the journal rail. */
+.post-single:not(.journal-post):has(> .toc) > .post-header {
+    margin-block-end: clamp(1rem, 2.7vw, 1.5rem);
+}
+.post-single:not(.journal-post) > .toc {
+    width: min(100%, 33rem);
+    margin: 0 0 clamp(1.25rem, 3vw, 1.75rem);
+    padding: .25rem .875rem;
+    background: color-mix(in srgb, var(--theme) 63%, var(--code-bg));
+}
+.post-single:not(.journal-post) > .toc summary {
+    margin: 0;
+    min-height: 44px;
+    align-content: center;
+    padding: .35rem .25rem;
+    cursor: pointer;
+}
+.post-single:not(.journal-post) > .toc summary:focus-visible,
+.post-single:not(.journal-post) > .toc a:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+.post-single:not(.journal-post) > .toc .inner {
+    margin: 0;
+    padding: .15rem 0 .4rem;
+    opacity: 1;
+}
+.post-single:not(.journal-post) > .toc ul {
+    margin-inline-start: 1.15rem;
+    padding: 0;
+}
+.post-single:not(.journal-post) > .toc a {
+    display: block;
+    align-content: center;
+    min-height: 2rem;
+    padding: .22rem 0;
+    line-height: 1.45;
+}
+.post-single:not(.journal-post) > .toc a:hover { text-decoration: underline; }
+@media (pointer: coarse) {
+    .post-single:not(.journal-post) > .toc a { min-height: 44px; }
+}
+
 .post-title .page-title-with-icon {
     --title-icon-size: .94em;
     column-gap: .38em;
@@ -315,7 +359,20 @@ body:not(.dark) {
     font-size: .8125rem;
 }
 nav.notebook-more { display: flex; flex-wrap: wrap; gap: 1rem; }
-.notebook-desk { margin-block: 0 clamp(1.75rem, 3.8vw, 2.6rem); }
+.notebook-utility {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 1rem;
+    margin-block-end: clamp(1.75rem, 3.8vw, 2.6rem);
+}
+@media (width < 650px) {
+    .notebook-utility {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: .35rem;
+    }
+    .notebook-utility .notebook-social { margin-inline-start: -12px; justify-self: start; }
+}
 .notebook-desk ul {
     display: flex;
     flex-wrap: wrap;
@@ -335,12 +392,12 @@ nav.notebook-more { display: flex; flex-wrap: wrap; gap: 1rem; }
     gap: .35rem;
 }
 .notebook-desk .page-title-icon { --title-icon-size: 1.3em; }
-.notebook-social { margin: .55rem 0 0 -.5rem; }
+.notebook-social { justify-self: end; }
 .notebook-social .social-icons { display: flex; flex-wrap: wrap; align-items: center; }
 .notebook-social .social-icons a {
     display: grid;
     place-items: center;
-    min-width: 40px;
+    min-width: 44px;
     min-height: 44px;
     padding: 0;
 }
@@ -668,7 +725,6 @@ button#theme-toggle:focus-visible {
     letter-spacing: -.035em;
     white-space: nowrap;
 }
-.folio-nav .logo a span { color: var(--secondary); font-weight: 500; }
 .folio-tools {
     grid-area: tools;
     display: flex;
