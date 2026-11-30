@@ -1,0 +1,6 @@
+{{- $page := .page -}}
+{{- with $page.Params.title_icon -}}
+  {{- $src := . | relURL -}}
+  {{- with $page.Resources.GetMatch . -}}{{- $src = .RelPermalink -}}{{- end -}}
+  <img class="page-title-icon{{ with $.class }} {{ . }}{{ end }}" src="{{ $src }}" alt="" decoding="async">
+{{- end -}}

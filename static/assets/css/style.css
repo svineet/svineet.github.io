@@ -66,3 +66,36 @@ body {
    }
 }
 
+
+/* Optional title_icon on pages, posts and listing entries. */
+.page-title-with-icon {
+    --title-icon-size: 1em;
+    display: inline-grid;
+    grid-template-columns: var(--title-icon-size) minmax(0, 1fr);
+    align-items: start;
+    column-gap: .34em;
+    max-width: 100%;
+    vertical-align: top;
+}
+.post-title .page-title-with-icon,
+.page-header h1 .page-title-with-icon {
+    --title-icon-size: 1.14em;
+}
+.page-title-icon {
+    width: var(--title-icon-size, 1em);
+    height: var(--title-icon-size, 1em);
+    object-fit: contain;
+    border-radius: 22%;
+    margin: .06em 0 0;
+}
+.post-content img.page-title-icon-inline {
+    display: inline-block;
+    margin: 0 .22em 0 0;
+    vertical-align: -.18em;
+}
+.about-site-credit {
+    display: block;
+    margin-top: 2rem;
+    color: var(--secondary);
+    font-size: .8em;
+}

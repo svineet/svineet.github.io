@@ -1,5 +1,6 @@
 ---
 title: "Tomorrow is how I work now"
+title_icon: "/assets/tomorrow/tomorrow-icon.png"
 description: "One companion, a desk robot, and a swarm of coding agents I can keep track of."
 summary: "One companion, a desk robot, and a swarm of coding agents I can keep track of."
 date: 2026-11-30T10:17:00-08:00
@@ -10,9 +11,8 @@ tags: ["AI", "agents", "Tomorrow"]
 
 {{< rawhtml >}}
 <style>.diagram,.draft-figure{margin:1.7rem 0}.post-content .diagram svg{width:100%;height:auto;display:block;--diagram-line:#598173;--diagram-bg:#f4f7f5;--diagram-focus:#e6f0ea;--diagram-ink:#203b33}.dark .post-content .diagram svg{--diagram-line:#7fa793;--diagram-bg:#252d2a;--diagram-focus:#293d34;--diagram-ink:#dcf0e6}.diagram-wire{stroke:var(--diagram-line);stroke-width:1.6;fill:none}.diagram-box{fill:var(--diagram-bg);stroke:var(--diagram-line);stroke-width:.8}.lead-box{fill:var(--diagram-focus)}.diagram-label{font-family:system-ui,sans-serif;font-size:16px;font-weight:650;fill:var(--diagram-ink)}.diagram-label .sub{font-size:12px;font-weight:400}@media(max-width:480px){.diagram-label .sub{font-size:13px}}
-.hub-capture{margin:1.6rem 0 2rem}.hub-capture img{display:block;width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--border);margin-bottom:.5rem}.hub-capture figcaption{font-size:.85rem;color:var(--secondary);line-height:1.45}.hub-tour{margin:1.5rem 0 2rem}.hub-tour>summary{cursor:pointer;font-size:.9em;font-weight:600;padding:.75em 1em;border:1px solid var(--border);border-radius:var(--radius);background:var(--code-bg)}.hub-tour[open] summary{margin-bottom:1rem}.robot-photo{max-width:550px;margin-inline:auto}.tomorrow-demo{margin:1.7rem 0}.tomorrow-demo iframe{width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:var(--radius);background:var(--code-bg)}.tomorrow-article .tomorrow-post-icon{display:block;width:56px;height:56px;border-radius:12px;margin:0 0 1.2rem;object-fit:contain}</style>
+.hub-capture{margin:1.6rem 0 2rem}.hub-capture img{display:block;width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--border);margin-bottom:.5rem}.hub-capture figcaption{font-size:.85rem;color:var(--secondary);line-height:1.45}.hub-tour{margin:1.5rem 0 2rem}.hub-tour>summary{cursor:pointer;font-size:.9em;font-weight:600;padding:.75em 1em;border:1px solid var(--border);border-radius:var(--radius);background:var(--code-bg)}.hub-tour[open] summary{margin-bottom:1rem}.robot-photo{max-width:550px;margin-inline:auto}.tomorrow-demo{margin:1.7rem 0}.tomorrow-demo iframe{width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:var(--radius);background:var(--code-bg)}</style>
 <div class="tomorrow-article">
-<img class="tomorrow-post-icon" src="/assets/tomorrow/tomorrow-icon.png" width="56" height="56" alt="Tomorrow’s sprout-headed robot icon">
 <p>“Tomorrow, put the room in Focus.” The lights change. Then Tomorrow tells me what each light actually did. I can say that from my Mac or to the little robot on my desk. While we’re talking, a coding job I handed off earlier can keep running.</p>
 <p>Tomorrow is my personal AI companion. The Hub you’ll see below is just one of its interfaces; the desktop app and Stack Chan are separate ways I interact with it. I started building it because I wanted to be able to talk through an idea, hand off the tedious parts, and come back to the work later without reconstructing the whole conversation. It’s become part of how I work most days.</p>
 <h2 id="one-mind">One mind, a few bodies</h2>

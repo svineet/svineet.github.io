@@ -1,0 +1,5 @@
+{{- if .page.Params.title_icon -}}
+  <span class="page-title-with-icon">{{ partial "title-icon.html" (dict "page" .page) }}<span>{{ .title }}</span></span>
+{{- else -}}
+  {{- .title -}}
+{{- end -}}
