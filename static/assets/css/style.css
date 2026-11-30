@@ -99,3 +99,14 @@ body {
     color: var(--secondary);
     font-size: .8em;
 }
+
+.about-site-credit a {
+    display: inline-flex;
+    align-items: center;
+    gap: .35em;
+    vertical-align: baseline;
+}
+.post-content .about-site-credit .page-title-icon {
+    display: inline-block;
+    margin: 0;
+}
