@@ -76,6 +76,8 @@ params:
       - name: Tags
         url: tags
 
+  notebookIntro: "Engineer, builder, occasional founder. I live in San Francisco, make things with AI, and ride motorcycles."
+
   # home-info mode
   homeInfoParams:
     Title: "Hi, I'm Vineet"

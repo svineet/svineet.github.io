@@ -1,41 +1,36 @@
 @import url("https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.3/css/fontawesome.min.css");
 
 @font-face {
-    font-family: "Fira Sans";
-    src: url("../fonts/fira-sans-400-latin.woff2") format("woff2");
-    font-weight: 400;
+    font-family: "Inter";
+    src: url("../fonts/inter-latin.woff2") format("woff2");
+    font-weight: 400 700;
     font-style: normal;
     font-display: swap;
 }
 @font-face {
-    font-family: "Fira Sans";
-    src: url("../fonts/fira-sans-500-latin.woff2") format("woff2");
-    font-weight: 500;
+    font-family: "Source Serif 4";
+    src: url("../fonts/source-serif-4-latin.woff2") format("woff2");
+    font-weight: 400 700;
     font-style: normal;
     font-display: swap;
 }
 @font-face {
-    font-family: "Fira Sans";
-    src: url("../fonts/fira-sans-600-latin.woff2") format("woff2");
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-}
-@font-face {
-    font-family: "Fira Sans";
-    src: url("../fonts/fira-sans-700-latin.woff2") format("woff2");
-    font-weight: 700;
-    font-style: normal;
+    font-family: "Source Serif 4";
+    src: url("../fonts/source-serif-4-italic-latin.woff2") format("woff2");
+    font-weight: 400 700;
+    font-style: italic;
     font-display: swap;
 }
 
 :root {
-    --site-sans: "Fira Sans", system-ui, -apple-system, sans-serif;
+    --site-sans: "Inter", system-ui, -apple-system, sans-serif;
+    --site-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --notebook-width: 870px;
     --site-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
     --type-display: clamp(2rem, 5.4vw, 3rem);
     --type-section: clamp(1.375rem, 3.5vw, 1.75rem);
     --type-card: clamp(1.25rem, 2.7vw, 1.5rem);
-    --type-prose: clamp(1.0625rem, 2.2vw, 1.125rem);
+    --type-prose: clamp(1.125rem, 2.5vw, 1.25rem);
     --type-small: .8125rem;
 }
 
@@ -142,14 +137,15 @@ body { font-family: var(--site-sans); }
     margin: 0;
 }
 
-/* Notebook: a single sans rhythm for the UI and the writing. */
+/* Open Notebook: serif reading type and quiet sans navigation. */
 .post-title,
 .page-header h1,
 .home-info .entry-header h1 {
+    font-family: var(--site-serif);
     font-size: var(--type-display);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.09;
-    letter-spacing: -.043em;
+    letter-spacing: -.034em;
     text-wrap: balance;
 }
 @media (max-width: 375px) {
@@ -182,6 +178,7 @@ body { font-family: var(--site-sans); }
 }
 
 .entry-header h2, .archive-entry-title {
+    font-family: var(--site-serif);
     font-size: var(--type-card);
     font-weight: 600;
     line-height: 1.25;
@@ -198,7 +195,7 @@ body { font-family: var(--site-sans); }
     overflow-wrap: anywhere;
 }
 .post-content :is(h1, h2, h3, h4, h5, h6) {
-    font-family: var(--site-sans);
+    font-family: var(--site-serif);
     font-weight: 600;
     line-height: 1.22;
     letter-spacing: -.025em;
@@ -215,6 +212,7 @@ body { font-family: var(--site-sans); }
 .post-content h6 { font-size: .9375rem; }
 
 .journal-post .post-content {
+    font-family: var(--site-serif);
     font-size: var(--type-prose);
     line-height: 1.68;
 }
@@ -222,7 +220,7 @@ body { font-family: var(--site-sans); }
     max-width: 65ch;
 }
 .journal-post .tomorrow-article > p:first-of-type {
-    font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+    font-size: clamp(1.1875rem, 2.5vw, 1.375rem);
     line-height: 1.55;
     color: var(--primary);
 }
@@ -243,6 +241,98 @@ body { font-family: var(--site-sans); }
     line-height: 1.55;
 }
 .post-content .diagram-label { font-family: var(--site-sans); }
+
+/* Use the extra width for navigation and entries, not for longer prose lines. */
+.main:has(> .notebook-home, > .post-entry, > .archive-year, > .post-single:not(.journal-post)) {
+    max-width: calc(var(--notebook-width) + var(--gap) * 2);
+}
+
+.notebook-mast {
+    margin-block: clamp(2.1rem, 5.6vw, 3.85rem) clamp(1.9rem, 4.1vw, 2.75rem);
+}
+.notebook-mast h1 {
+    margin: 0 0 .7rem;
+    font: 600 clamp(2.6rem, 6vw, 4.25rem)/1.03 var(--site-serif);
+    letter-spacing: -.042em;
+    text-wrap: balance;
+}
+.notebook-intro {
+    max-width: 56ch;
+    font: 400 clamp(1.125rem, 2vw, 1.3rem)/1.55 var(--site-serif);
+}
+.notebook-label {
+    margin-bottom: .75rem;
+    color: var(--secondary);
+    font: 600 .75rem/1.2 var(--site-sans);
+    letter-spacing: .115em;
+    text-transform: uppercase;
+}
+.notebook-notes,
+.notebook-desk ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.notebook-note {
+    border-top: 1px solid var(--border);
+    padding: 1.05rem 0 1.15rem;
+}
+.notebook-note:first-child { border-color: var(--tertiary); }
+.notebook-note time {
+    display: block;
+    margin-bottom: .3rem;
+    color: var(--secondary);
+    font-size: .75rem;
+}
+.notebook-note h3 {
+    font: 600 clamp(1.25rem, 2.8vw, 1.7rem)/1.22 var(--site-serif);
+    letter-spacing: -.022em;
+    text-wrap: pretty;
+}
+.notebook-note p {
+    max-width: 62ch;
+    margin-top: .38rem;
+    font: 400 clamp(1rem, 2vw, 1.14rem)/1.52 var(--site-serif);
+}
+.notebook-note h3 a:hover,
+.notebook-note h3 a:focus-visible,
+.notebook-desk a,
+.notebook-more a {
+    text-decoration: underline;
+    text-underline-offset: .21em;
+    text-decoration-thickness: 1px;
+}
+.notebook-more {
+    margin: .3rem 0 0;
+    color: var(--secondary);
+    font-size: .8125rem;
+}
+nav.notebook-more { display: flex; flex-wrap: wrap; gap: 1rem; }
+.notebook-desk { margin-block: 2rem; }
+.notebook-desk ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem .85rem;
+    font: 400 1.09rem/1.5 var(--site-serif);
+}
+.notebook-desk li + li {
+    display: inline-flex;
+    align-items: center;
+    gap: .85rem;
+}
+.notebook-desk li + li::before { content: "·"; color: var(--secondary); }
+.notebook-desk li a {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+}
+.notebook-desk .page-title-icon { --title-icon-size: 1.3em; }
+.notebook-social {
+    border-top: 1px solid var(--border);
+    padding-top: .45rem;
+}
+.notebook-social svg { width: 19px; height: 19px; }
 
 /* Both rail states use the same heading links and marks. */
 .section-rail {
