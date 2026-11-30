@@ -8,6 +8,8 @@ Some things I've built for learning, utility, and fun.
 
 ## AI & Agents
 
+**[Tomorrow](/post/tomorrow/)**: My personal AI companion across a Mac voice app, Telegram, and a Stack Chan desk robot. Its private Hub keeps projects, notes, and agent work in one place.
+
 **[Harness Bench](https://github.com/svineet/harness-bench)** — Open-source workbench for creating, observing, analysing, and auto-improving agent harnesses. A harness = prompt + tools + skills + environment sandbox + scorecards. The coding agent (Claude Code) IS the runtime; Harness Bench extends it via MCP tools and guides it via skills. Python, FastAPI, React.
 
 **[tgpt](https://github.com/svineet/tgpt)** — An agentic AI assistant that lives inside your terminal. Writes and executes bash commands, searches the web via Tavily, and iterates on its own mistakes. [Blog post](/post/tgpt/).
