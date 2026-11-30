@@ -1,4 +1,4 @@
-{{/* PaperMod layout override: optional title icons only. */}}
+{{/* PaperMod layout override for site article presentation. */}}
 {{- define "main" }}
 
 <article class="post-single{{ if eq .Params.article_typography "editorial" }} editorial-article{{ end }}">
@@ -31,7 +31,9 @@
   </header>
   {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
-  {{- if (.Param "ShowToc") }}
+  {{- if and (eq .Section "post") (.Param "ShowToc") }}
+  {{- partial "section-rail.html" . }}
+  {{- else if (.Param "ShowToc") }}
   {{- partial "toc.html" . }}
   {{- end }}
 

@@ -1,12 +1,11 @@
 ---
 title: "Tomorrow is how I work now"
-title_icon: "/assets/tomorrow/tomorrow-icon.png"
+title_icon: "/assets/tomorrow/tomorrow-icon-hd.jpg"
 article_typography: editorial
 description: "One companion, a desk robot, and a swarm of coding agents I can keep track of."
 summary: "One companion, a desk robot, and a swarm of coding agents I can keep track of."
 date: 2026-11-30T10:17:00-08:00
 draft: false
-showtoc: false
 tags: ["AI", "agents", "Tomorrow"]
 ---
 
