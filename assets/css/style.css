@@ -36,6 +36,13 @@
 
 body { font-family: var(--site-sans); }
 
+/* Warm paper sampled from the approved Open Folio design board. */
+body:not(.dark) {
+    --theme: #eeeee9;
+    background: var(--theme);
+    --border: #dadad3;
+}
+
 .toc .inner {
    font-size: 14px;
 }
@@ -647,16 +654,6 @@ button#theme-toggle:focus-visible {
     max-width: calc(var(--notebook-width) + 2 * var(--gap));
     padding-inline: var(--gap);
     line-height: 1.35;
-}
-.folio-nav::before {
-    content: "";
-    position: absolute;
-    inset-inline-start: calc(var(--gap) - 12px);
-    inset-block-start: calc((var(--header-height) - 22px) / 2);
-    width: 3px;
-    height: 22px;
-    border-radius: 0 2px 2px 0;
-    background: var(--folio-ink);
 }
 .folio-nav .logo {
     grid-area: wordmark;
