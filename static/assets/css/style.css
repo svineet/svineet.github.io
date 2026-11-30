@@ -308,7 +308,7 @@ body { font-family: var(--site-sans); }
     font-size: .8125rem;
 }
 nav.notebook-more { display: flex; flex-wrap: wrap; gap: 1rem; }
-.notebook-desk { margin-block: 2rem; }
+.notebook-desk { margin-block: 0 clamp(1.75rem, 3.8vw, 2.6rem); }
 .notebook-desk ul {
     display: flex;
     flex-wrap: wrap;
@@ -328,11 +328,16 @@ nav.notebook-more { display: flex; flex-wrap: wrap; gap: 1rem; }
     gap: .35rem;
 }
 .notebook-desk .page-title-icon { --title-icon-size: 1.3em; }
-.notebook-social {
-    border-top: 1px solid var(--border);
-    padding-top: .45rem;
+.notebook-social { margin: .55rem 0 0 -.5rem; }
+.notebook-social .social-icons { display: flex; flex-wrap: wrap; align-items: center; }
+.notebook-social .social-icons a {
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    min-height: 44px;
+    padding: 0;
 }
-.notebook-social svg { width: 19px; height: 19px; }
+.notebook-social .social-icons svg { width: 19px; height: 19px; }
 
 /* Both rail states use the same heading links and marks. */
 .section-rail {

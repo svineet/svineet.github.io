@@ -7,10 +7,25 @@
     {{- if eq $pages.PageNumber 1 }}
     <h1>{{ site.Params.homeInfoParams.Title | markdownify }}.</h1>
     <div class="notebook-intro">{{ site.Params.notebookIntro | markdownify }}</div>
+    <div class="notebook-social">
+      {{- partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+    </div>
     {{- else }}
     <h1>Older writing</h1>
     {{- end }}
   </header>
+  {{- if eq $pages.PageNumber 1 }}
+  <section class="notebook-desk" aria-labelledby="notebook-desk">
+    <h2 id="notebook-desk" class="notebook-label">On my desk</h2>
+    <ul>
+      {{- with site.GetPage "/post/tomorrow" }}
+      <li><a href="{{ .RelPermalink }}">{{ partial "title-icon.html" (dict "page" .) }}<span>Tomorrow</span></a></li>
+      {{- end }}
+      <li><a href="https://github.com/svineet/harness-bench">Harness Bench</a></li>
+    </ul>
+  </section>
+
+  {{- end }}
   {{- with $pages.Pages }}
   <section class="notebook-recent" aria-labelledby="recent-writing">
     <h2 id="recent-writing" class="notebook-label">{{ if eq $pages.PageNumber 1 }}Recent writing{{ else }}Page {{ $pages.PageNumber }}{{ end }}</h2>
@@ -35,22 +50,6 @@
     <p class="notebook-more"><a href="{{ .RelPermalink }}">All posts <span aria-hidden="true">→</span></a></p>
     {{- end }}
   </section>
-  {{- end }}
-
-  {{- if eq $pages.PageNumber 1 }}
-  <section class="notebook-desk" aria-labelledby="notebook-desk">
-    <h2 id="notebook-desk" class="notebook-label">On my desk</h2>
-    <ul>
-      {{- with site.GetPage "/post/tomorrow" }}
-      <li><a href="{{ .RelPermalink }}">{{ partial "title-icon.html" (dict "page" .) }}<span>Tomorrow</span></a></li>
-      {{- end }}
-      <li><a href="https://github.com/svineet/harness-bench">Harness Bench</a></li>
-    </ul>
-  </section>
-
-  <div class="notebook-social">
-    {{- partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
-  </div>
   {{- end }}
 </div>
 {{- end }}
