@@ -110,7 +110,7 @@
             {{- $page_url:= $currentPage.Permalink | absLangURL }}
             {{- $is_search := eq (site.GetPage .KeyName).Layout `search` }}
             <li>
-                <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
+                <a {{- if eq .Identifier "CV" }} class="cv-wide-link"{{ end }} href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
                 {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}
                 {{- if eq $menu_item_url $page_url }} aria-current="page"{{ end }}>
                     <span class="folio-number" aria-hidden="true">{{ printf "%02d" (add $index 1) }}</span>
@@ -128,6 +128,11 @@
                     </svg>
                     {{- end }}
                 </a>
+                {{- if eq .Identifier "CV" }}
+                <a class="cv-phone-link" href="{{ site.Params.cv_pdf | relURL }}" download aria-label="CV (download PDF)">
+                    <span class="folio-number" aria-hidden="true">{{ printf "%02d" (add $index 1) }}</span><span>{{ .Name }}</span>
+                </a>
+                {{- end }}
             </li>
             {{- end }}
         </ul>

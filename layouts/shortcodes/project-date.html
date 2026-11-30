@@ -1,0 +1,3 @@
+{{- $date := .Get 0 -}}
+<time class="project-date" datetime="{{ $date }}">{{ time.Format "Jan 2006" (printf "%s-01" $date) }}</time>
+{{- /* No trailing whitespace in inline prose. */ -}}

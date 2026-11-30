@@ -1,0 +1,28 @@
+{{- define "main" }}
+{{- $pdf := site.Params.cv_pdf | relURL }}
+<article class="post-single cv-page">
+  <header class="post-header">
+    <h1 class="post-title">CV</h1>
+  </header>
+  <div class="cv-actions" aria-label="CV file">
+    <a href="{{ $pdf }}" class="cv-wide-link" target="_blank" rel="noopener">Open PDF<span class="cv-sr-only"> in a new tab</span></a>
+    <a href="{{ $pdf }}" download>Download PDF</a>
+  </div>
+  <div class="cv-preview" hidden>
+    <iframe data-pdf="{{ $pdf }}" title="Sai Vineet Sukuru’s public CV (PDF)" loading="lazy"></iframe>
+  </div>
+  <script>
+  (() => {
+    const compact = matchMedia("(width < 650px), (max-height: 480px) and (pointer: coarse)");
+    const preview = document.querySelector(".cv-preview");
+    const frame = preview.querySelector("iframe");
+    function setPreview() {
+      preview.hidden = compact.matches;
+      if (!compact.matches && !frame.getAttribute("src")) frame.src = frame.dataset.pdf;
+    }
+    setPreview();
+    compact.addEventListener("change", setPreview);
+  })();
+  </script>
+</article>
+{{- end }}

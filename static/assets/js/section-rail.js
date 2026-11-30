@@ -33,7 +33,7 @@
     rail.hidden = false;
 
     const floating = matchMedia("(min-width: 650px) and (min-height: 481px), (min-width: 650px) and (pointer: fine)");
-    const desktop = matchMedia("(min-width: 70rem)");
+    const desktop = matchMedia("(min-width: 77.5rem)");
     const fine = matchMedia("(hover: hover) and (pointer: fine)");
     function measureMarks() {
         if (!floating.matches) return;

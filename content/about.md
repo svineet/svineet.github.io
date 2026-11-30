@@ -9,6 +9,6 @@ Hey there, fellow internet traveller. I’m Vineet. I live in San Francisco and 
 
 I like startups, AI, motorcycles, travelling, coffee, and reading (a lot).
 
-Here’s [my CV](/assets/sai-vineet-cv.pdf). You can [email me](mailto:saivineet89@gmail.com) or find me at [@SaiVineet2](https://x.com/SaiVineet2). Always up to chat with cool people!
+Here’s {{< cv-link "my CV" >}}. You can [email me](mailto:saivineet89@gmail.com) or find me at [@SaiVineet2](https://x.com/SaiVineet2). Always up to chat with cool people!
 
 {{< site-upkeep "/post/tomorrow" "Tomorrow" >}}
