@@ -5,8 +5,10 @@
     <h1 class="post-title">CV</h1>
   </header>
   <div class="cv-actions" aria-label="CV file">
-    <a href="{{ $pdf }}" class="cv-wide-link" target="_blank" rel="noopener">Open PDF<span class="cv-sr-only"> in a new tab</span></a>
-    <a href="{{ $pdf }}" download>Download PDF</a>
+    <a href="{{ $pdf }}" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      Download PDF
+    </a>
   </div>
   <div class="cv-preview" hidden>
     <iframe data-pdf="{{ $pdf }}" title="Sai Vineet Sukuru’s public CV (PDF)" loading="lazy"></iframe>
