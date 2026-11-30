@@ -622,3 +622,138 @@ button#theme-toggle:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     button#theme-toggle::before { transition: none; }
 }
+
+/* Open Folio: one reading line on wide screens, an in-flow contents spread on phones. */
+.folio-header {
+    --folio-ink: #486454;
+    background: var(--theme);
+    border-block-end: 1px solid var(--border);
+}
+.dark .folio-header { --folio-ink: #a7beac; }
+
+.folio-nav {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    grid-template-areas: "wordmark links tools";
+    align-items: center;
+    column-gap: clamp(1rem, 2.8vw, 2rem);
+    min-height: var(--header-height);
+    max-width: calc(var(--notebook-width) + 2 * var(--gap));
+    padding-inline: var(--gap);
+    line-height: 1.35;
+}
+.folio-nav::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(var(--gap) - 12px);
+    inset-block-start: calc((var(--header-height) - 22px) / 2);
+    width: 3px;
+    height: 22px;
+    border-radius: 0 2px 2px 0;
+    background: var(--folio-ink);
+}
+.folio-nav .logo {
+    grid-area: wordmark;
+    justify-self: start;
+    margin: 0;
+}
+.folio-nav .logo a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font: 600 1.65rem/1 var(--site-serif);
+    letter-spacing: -.035em;
+    white-space: nowrap;
+}
+.folio-nav .logo a span { color: var(--secondary); font-weight: 500; }
+.folio-tools {
+    grid-area: tools;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-self: end;
+}
+.folio-tools .logo-switches { margin: 0; }
+.folio-tools button#theme-toggle { margin: 0; top: 1px; }
+.folio-tools #theme-toggle svg { pointer-events: none; }
+.folio-menu-toggle, .folio-close, .folio-number { display: none; }
+
+.folio-nav #menu {
+    grid-area: links;
+    min-width: 0;
+    margin: 0;
+    gap: clamp(.8rem, 2.35vw, 1.65rem);
+    overflow: visible;
+}
+.folio-nav #menu li { margin: 0; }
+.folio-nav #menu a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--secondary);
+    font-size: .875rem;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+.folio-nav #menu .active {
+    border: 0;
+    color: var(--primary);
+    text-decoration: underline var(--folio-ink);
+    text-underline-offset: .38em;
+}
+@media (hover: hover) {
+    .folio-nav #menu a:hover { color: var(--primary); }
+}
+.folio-nav :is(a, button):focus-visible {
+    outline: 2px solid var(--folio-ink);
+    outline-offset: 2px;
+}
+
+@media (width < 650px), (max-height: 480px) and (pointer: coarse) {
+    .folio-nav {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: minmax(var(--header-height), auto) auto;
+        grid-template-areas: "wordmark tools" "links links";
+        column-gap: 8px;
+    }
+    .folio-nav .logo a { font-size: clamp(1.35rem, 6.5vw, 1.6rem); }
+    .folio-tools button#theme-toggle { min-height: 36px; }
+    .folio-ready .folio-menu-toggle {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border-radius: var(--radius);
+        color: var(--primary);
+        cursor: pointer;
+    }
+    .folio-menu-open .folio-menu-toggle { background: var(--code-bg); }
+    .folio-menu-open .folio-hamburger { display: none; }
+    .folio-menu-open .folio-close { display: block; }
+    .folio-nav #menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0;
+        margin-inline: calc(-1 * var(--gap));
+        padding: 5px var(--gap) 10px;
+        border-block-start: 1px solid var(--border);
+        background: color-mix(in srgb, var(--theme) 55%, var(--code-bg));
+    }
+    .folio-ready:not(.folio-menu-open) #menu { display: none; }
+    .folio-nav #menu li { border-block-end: 1px solid var(--border); min-width: 0; }
+    .folio-nav #menu li:nth-child(even) { border-inline-start: 1px solid var(--border); }
+    .folio-nav #menu a { padding-inline: 10px; gap: .65em; color: var(--primary); }
+    .folio-number {
+        display: inline-block;
+        color: var(--folio-ink);
+        font: 500 .68rem var(--site-mono);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .folio-menu-open #menu { animation: folio-unfold 150ms cubic-bezier(.23, 1, .32, 1) both; }
+    @keyframes folio-unfold {
+        from { opacity: .4; transform: translateY(-3px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
