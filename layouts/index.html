@@ -34,7 +34,7 @@
       {{- range . }}
       <li class="notebook-note">
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "Jan 2, 2006" }}</time>
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <h3><a href="{{ .RelPermalink }}">{{ partial "title-with-icon.html" (dict "page" . "title" .Title) }}</a></h3>
         {{- with .Description | default .Summary }}
         <p>{{ . | plainify | htmlUnescape | truncate 145 "…" }}</p>
         {{- end }}

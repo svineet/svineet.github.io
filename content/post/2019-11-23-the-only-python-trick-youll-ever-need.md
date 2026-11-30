@@ -3,6 +3,7 @@ author: svineet
 date: "2019-11-23T00:00:00Z"
 tags: ["code", "software-engineering"]
 title: 'the only python trick you''ll ever need (pdb: the python debugger)'
+title_glyph: terminal
 ---
 
 I've written a fair amount of python in my life, and for the most part

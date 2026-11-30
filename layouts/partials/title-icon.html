@@ -3,4 +3,17 @@
   {{- $src := . | relURL -}}
   {{- with $page.Resources.GetMatch . -}}{{- $src = .RelPermalink -}}{{- end -}}
   <img class="page-title-icon{{ with $.class }} {{ . }}{{ end }}" src="{{ $src }}" alt="" decoding="async">
+{{- else -}}
+  {{- $glyph := $page.Params.title_glyph -}}
+  {{- if in (slice "terminal" "book" "arrow") $glyph -}}
+    <svg class="page-title-icon page-title-glyph{{ with $.class }} {{ . }}{{ end }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    {{- if eq $glyph "terminal" -}}
+      <rect x="2.7" y="4.8" width="18.6" height="14.4" rx="2.5"/><path d="m6.9 9.8 2.5 2.3-2.5 2.3m5.5.2h4.2"/>
+    {{- else if eq $glyph "book" -}}
+      <path d="M12 6.5c-2.8-2-6.2-2.4-9-1v13c3-1.35 6.3-1.1 9 1 2.7-2.1 6-2.35 9-1v-13c-2.8-1.4-6.2-1-9 1Zm0 0v13M6 9.5c1 .01 2.2.27 3.5 1M6 13.3c1 .01 2.2.27 3.5 1M18 9.5c-1 .01-2.2.27-3.5 1M18 13.3c-1 .01-2.2.27-3.5 1"/>
+    {{- else -}}
+      <path d="M5 10V5h5m9 9v5h-5M5 5l5 5m9 9-5-5M15 5h4v4M5 15v4h4"/>
+    {{- end -}}
+    </svg>
+  {{- end -}}
 {{- end -}}

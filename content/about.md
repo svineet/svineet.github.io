@@ -1,5 +1,7 @@
 ---
-title: "📖 About"
+title: "About"
+title_glyph: book
+title_icon_placement: corner
 date: 2024-12-31T00:00:00+05:30
 ---
 

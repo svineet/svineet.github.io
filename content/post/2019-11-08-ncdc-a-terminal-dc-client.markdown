@@ -3,6 +3,7 @@ author: svineet
 date: "2019-11-08T00:00:00Z"
 tags: ["code", "tools"]
 title: ncdc · a terminal based direct connect client
+title_glyph: terminal
 ---
 
 Terminal dwellers often find a lack of good software for the college atmosphere. One of

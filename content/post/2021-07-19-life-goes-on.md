@@ -3,6 +3,7 @@ author: svineet
 date: "2021-07-19T00:00:00Z"
 tags: ["travel", "writing", "experience"]
 title: Migrating the website
+title_glyph: arrow
 ---
 
 Hey guys. It's been quite a while, I last added my first GSoC post on this blog.

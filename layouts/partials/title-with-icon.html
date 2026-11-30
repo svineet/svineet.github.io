@@ -1,5 +1,9 @@
-{{- if .page.Params.title_icon -}}
-  <span class="page-title-with-icon">{{ partial "title-icon.html" (dict "page" .page) }}<span>{{ .title }}</span></span>
+{{- if or .page.Params.title_icon .page.Params.title_glyph -}}
+  {{- if eq .page.Params.title_icon_placement "corner" -}}
+    <span class="page-title-corner"><span>{{ .title }}</span>{{ partial "title-icon.html" (dict "page" .page) }}</span>
+  {{- else -}}
+    <span class="page-title-with-icon">{{ partial "title-icon.html" (dict "page" .page) }}<span>{{ .title }}</span></span>
+  {{- end -}}
 {{- else -}}
   {{- .title -}}
 {{- end -}}
