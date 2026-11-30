@@ -1,7 +1,7 @@
 {{/* PaperMod layout override: optional title icons only. */}}
 {{- define "main" }}
 
-<article class="post-single">
+<article class="post-single{{ if eq .Params.article_typography "editorial" }} editorial-article{{ end }}">
   <header class="post-header">
     {{ partial "breadcrumbs.html" . }}
     <h1 class="post-title entry-hint-parent">

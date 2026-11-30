@@ -110,3 +110,69 @@ body {
     display: inline-block;
     margin: 0;
 }
+
+/* Opt-in editorial typography for long-form project posts. */
+.editorial-article {
+    --editorial-sans: "Fira Sans", system-ui, sans-serif;
+    --editorial-serif: Georgia, "Times New Roman", serif;
+}
+.editorial-article .post-header {
+    margin-block: clamp(1.3rem, 4vw, 2.4rem) clamp(1.65rem, 5vw, 2.75rem);
+}
+.editorial-article .post-title {
+    font-family: var(--editorial-sans);
+    font-size: clamp(1.9rem, 5.6vw, 3rem);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -.031em;
+    text-wrap: balance;
+}
+.editorial-article .post-title .page-title-with-icon {
+    --title-icon-size: .91em;
+    column-gap: .39em;
+}
+.editorial-article .post-title .page-title-icon {
+    margin-block-start: .075em;
+}
+.editorial-article .post-description {
+    max-inline-size: 44ch;
+    margin-block: .8rem .65rem;
+    font-family: var(--editorial-sans);
+    font-size: clamp(1.05rem, 2.6vw, 1.23rem);
+    line-height: 1.44;
+    color: var(--content);
+}
+.editorial-article .post-meta {
+    font-family: var(--editorial-sans);
+    font-size: .875rem;
+    line-height: 1.5;
+}
+.editorial-article .tomorrow-article > p {
+    max-inline-size: 65ch;
+    margin-block-end: 1.2em;
+    font-family: var(--editorial-serif);
+    font-size: clamp(1.08rem, 2.62vw, 1.23rem);
+    line-height: 1.7;
+}
+.editorial-article .tomorrow-article > p:first-of-type {
+    font-size: clamp(1.2rem, 2.9vw, 1.39rem);
+    line-height: 1.56;
+    color: var(--primary);
+}
+.editorial-article .tomorrow-article > h2 {
+    margin-block: clamp(2rem, 5.5vw, 3.25rem) .7em;
+    font-family: var(--editorial-sans);
+    font-size: clamp(1.45rem, 4vw, 2rem);
+    line-height: 1.21;
+    letter-spacing: -.021em;
+    text-wrap: balance;
+}
+.editorial-article .tomorrow-article figcaption,
+.editorial-article .hub-tour > summary {
+    font-family: var(--editorial-sans);
+    font-size: .875rem;
+    line-height: 1.5;
+}
+.editorial-article .tomorrow-article figcaption {
+    color: var(--secondary);
+}
