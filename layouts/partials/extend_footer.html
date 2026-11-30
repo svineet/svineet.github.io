@@ -1,0 +1,14 @@
+<script>
+(() => {
+  const toggle = document.getElementById("theme-toggle");
+  if (!toggle) return;
+  toggle.type = "button";
+  toggle.setAttribute("role", "switch");
+  toggle.setAttribute("aria-label", "Dark mode");
+  toggle.title = "Toggle light or dark mode (Alt + T)";
+  toggle.querySelectorAll("svg").forEach(icon => icon.setAttribute("aria-hidden", "true"));
+  const sync = () => toggle.setAttribute("aria-checked", String(document.body.classList.contains("dark")));
+  sync();
+  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+})();
+</script>
