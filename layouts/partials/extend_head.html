@@ -1,7 +1,2 @@
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300..700&display=swap" rel="stylesheet">
-
 {{- $styleVersion := readFile "static/assets/css/style.css" | sha256 | truncate 12 "" }}
 <link rel="stylesheet" href="/assets/css/style.css?v={{ $styleVersion }}">
