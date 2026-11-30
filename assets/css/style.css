@@ -584,6 +584,8 @@ button#theme-toggle {
     min-height: 30px;
     padding: 2px;
     margin-inline: 7px 4px;
+    /* Align to the visible Inter wordmark, not the center of its line box. */
+    top: 2px;
     border: 1px solid var(--tertiary);
     border-radius: 999px;
     background: var(--theme);
