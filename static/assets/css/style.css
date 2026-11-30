@@ -216,10 +216,16 @@ body:not(.dark) {
     display: block;
     align-content: center;
     min-height: 2rem;
-    padding: .22rem 0;
+    padding: .22rem .45rem;
+    border-radius: 5px;
     line-height: 1.45;
+    box-shadow: none;
 }
-.post-single:not(.journal-post) > .toc a:hover { text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) {
+    .post-single:not(.journal-post) > .toc a:hover {
+        background-color: color-mix(in srgb, var(--primary) 7%, transparent);
+    }
+}
 @media (pointer: coarse) {
     .post-single:not(.journal-post) > .toc a { min-height: 44px; }
 }
