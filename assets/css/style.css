@@ -1,14 +1,45 @@
----
----
+@import url("https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.3/css/fontawesome.min.css");
 
-@import "{{ site.theme }}";
-@import url('https://fonts.googleapis.com/css?family=Crimson+Text&display=swap');
-
-@import url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.3/css/fontawesome.min.css');
-
-body {
-    font-family: 'Noto Sans', 'Arial', 'Helvetica Neue', Helvetica, sans-serif;
+@font-face {
+    font-family: "Fira Sans";
+    src: url("../fonts/fira-sans-400-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
+@font-face {
+    font-family: "Fira Sans";
+    src: url("../fonts/fira-sans-500-latin.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Fira Sans";
+    src: url("../fonts/fira-sans-600-latin.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Fira Sans";
+    src: url("../fonts/fira-sans-700-latin.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --site-sans: "Fira Sans", system-ui, -apple-system, sans-serif;
+    --site-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    --type-display: clamp(2rem, 5.4vw, 3rem);
+    --type-section: clamp(1.375rem, 3.5vw, 1.75rem);
+    --type-card: clamp(1.25rem, 2.7vw, 1.5rem);
+    --type-prose: clamp(1.0625rem, 2.2vw, 1.125rem);
+    --type-small: .8125rem;
+}
+
+body { font-family: var(--site-sans); }
 
 .toc .inner {
    font-size: 14px;
@@ -111,78 +142,114 @@ body {
     margin: 0;
 }
 
-/* Opt-in editorial typography for long-form project posts. */
-.editorial-article {
-    --editorial-sans: "Fira Sans", system-ui, sans-serif;
-    --editorial-serif: Georgia, "Times New Roman", serif;
-}
-.editorial-article .post-header {
-    margin-block: clamp(1.3rem, 4vw, 2.4rem) clamp(1.65rem, 5vw, 2.75rem);
-}
-.editorial-article .post-title {
-    font-family: var(--editorial-sans);
-    font-size: clamp(1.9rem, 5.6vw, 3rem);
-    line-height: 1.08;
+/* Notebook: a single sans rhythm for the UI and the writing. */
+.post-title,
+.page-header h1,
+.home-info .entry-header h1 {
+    font-size: var(--type-display);
     font-weight: 700;
-    letter-spacing: -.031em;
+    line-height: 1.09;
+    letter-spacing: -.043em;
     text-wrap: balance;
 }
-.editorial-article .post-title .page-title-with-icon {
-    --title-icon-size: .91em;
-    column-gap: .39em;
+@media (max-width: 375px) {
+    #menu a { font-size: .875rem; }
+    #menu li + li { margin-inline-start: .625rem; }
 }
-.editorial-article .post-title .page-title-icon {
-    margin-block-start: .075em;
+.home-info .entry-content {
+    max-width: 66ch;
+    font-size: clamp(1rem, 2.5vw, 1.125rem);
+    line-height: 1.58;
 }
-.editorial-article .post-description {
-    max-inline-size: 44ch;
-    margin-block: .8rem .65rem;
-    font-family: var(--editorial-sans);
-    font-size: clamp(1.05rem, 2.6vw, 1.23rem);
-    line-height: 1.44;
+.post-header {
+    margin-block: clamp(1.5rem, 4vw, 2.5rem) clamp(1.55rem, 4.5vw, 2.5rem);
+}
+.post-title .page-title-with-icon {
+    --title-icon-size: .94em;
+    column-gap: .38em;
+}
+.post-title .page-title-icon { margin-block-start: .075em; }
+.post-description {
+    max-width: 55ch;
+    margin-block: .7rem;
     color: var(--content);
+    font-size: clamp(1rem, 2.5vw, 1.125rem);
+    line-height: 1.55;
 }
-.editorial-article .post-meta {
-    font-family: var(--editorial-sans);
-    font-size: .875rem;
+.post-meta, .entry-footer, .archive-meta, .post-tags a, .terms-tags a {
+    font-size: var(--type-small);
     line-height: 1.5;
 }
-.editorial-article .tomorrow-article > p {
-    max-inline-size: 65ch;
-    margin-block-end: 1.2em;
-    font-family: var(--editorial-serif);
-    font-size: clamp(1.08rem, 2.62vw, 1.23rem);
-    line-height: 1.7;
+
+.entry-header h2, .archive-entry-title {
+    font-size: var(--type-card);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -.027em;
 }
-.editorial-article .tomorrow-article > p:first-of-type {
-    font-size: clamp(1.2rem, 2.9vw, 1.39rem);
-    line-height: 1.56;
+.post-entry .entry-content, .first-entry:not(.home-info) .entry-content {
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+.post-content {
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+.post-content :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--site-sans);
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+}
+.post-content h1 { font-size: clamp(1.65rem, 4vw, 2rem); }
+.post-content h2 {
+    font-size: var(--type-section);
+    margin-block: 1.6em .64em;
+}
+.post-content h3 { font-size: 1.19rem; }
+.post-content h4 { font-size: 1.0625rem; }
+.post-content h5 { font-size: 1rem; }
+.post-content h6 { font-size: .9375rem; }
+
+.journal-post .post-content {
+    font-size: var(--type-prose);
+    line-height: 1.68;
+}
+.journal-post :is(.post-content, .tomorrow-article) > :is(p, ol, ul, dl, blockquote) {
+    max-width: 65ch;
+}
+.journal-post .tomorrow-article > p:first-of-type {
+    font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+    line-height: 1.55;
     color: var(--primary);
 }
-.editorial-article .tomorrow-article > h2 {
-    margin-block: clamp(2rem, 5.5vw, 3.25rem) .7em;
-    font-family: var(--editorial-sans);
-    font-size: clamp(1.45rem, 4vw, 2rem);
-    line-height: 1.21;
-    letter-spacing: -.021em;
-    text-wrap: balance;
-}
-.editorial-article .tomorrow-article figcaption,
-.editorial-article .hub-tour > summary {
-    font-family: var(--editorial-sans);
+
+.post-content :is(figcaption, table, summary) {
+    font-family: var(--site-sans);
     font-size: .875rem;
     line-height: 1.5;
 }
-.editorial-article .tomorrow-article figcaption {
-    color: var(--secondary);
+.post-content figcaption { color: var(--secondary); }
+.post-content :is(code, kbd, samp, pre) {
+    font-family: var(--site-mono);
+    overflow-wrap: normal;
 }
+.post-content :not(pre) > code { font-size: .83em; }
+.post-content pre code {
+    font-size: .875rem;
+    line-height: 1.55;
+}
+.post-content .diagram-label { font-family: var(--site-sans); }
 
 /* Both rail states use the same heading links and marks. */
 .section-rail {
     --rail-duration: 150ms;
     --rail-ease: cubic-bezier(.23, 1, .32, 1);
     margin: 0 0 1.65rem;
-    font: 500 .875rem/1.4 "Fira Sans", system-ui, sans-serif;
+    font: 500 .875rem/1.4 var(--site-sans);
     color: var(--secondary);
 }
 .section-rail[data-instant] {
