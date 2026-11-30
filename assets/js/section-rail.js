@@ -32,10 +32,11 @@
     rail.style.setProperty("--rail-hit-height", Math.max(44, 24 + Math.min(items.length, 18) * 9) + "px");
     rail.hidden = false;
 
+    const floating = matchMedia("(min-width: 650px) and (min-height: 481px), (min-width: 650px) and (pointer: fine)");
     const desktop = matchMedia("(min-width: 70rem)");
     const fine = matchMedia("(hover: hover) and (pointer: fine)");
     function measureMarks() {
-        if (!desktop.matches) return;
+        if (!floating.matches) return;
         items.forEach(({ link, mark }, index) => {
             const centered = link.offsetTop + link.offsetHeight / 2;
             mark.style.setProperty("--rail-offset", (15 + index * 9 - centered) + "px");
@@ -84,10 +85,12 @@
             render();
         }
     });
-    desktop.addEventListener("change", () => {
+    const resizeRail = () => {
         close(panel.contains(document.activeElement));
         measureMarks();
-    });
+    };
+    floating.addEventListener("change", resizeRail);
+    desktop.addEventListener("change", resizeRail);
     document.addEventListener("pointerdown", (event) => {
         if (expanded && !rail.contains(event.target)) close();
     });

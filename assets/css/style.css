@@ -413,7 +413,8 @@ nav.notebook-more { display: flex; flex-wrap: wrap; gap: 1rem; }
     scroll-margin-block-start: 3rem;
 }
 
-@media (min-width: 70rem) {
+/* Fixed outline in the reading gutter. Wide screens also open on hover. */
+@media (min-width: 650px) and (min-height: 481px), (min-width: 650px) and (pointer: fine) {
     .section-rail {
         --rail-edge: clamp(16px, 2vw, 32px);
         --rail-width: min(244px, calc((100vw - var(--main-width)) / 2 - var(--rail-edge) - 34px));
@@ -541,8 +542,81 @@ nav.notebook-more { display: flex; flex-wrap: wrap; gap: 1rem; }
         transform: translateX(-4px);
     }
 }
+@media (650px <= width < 70rem) and (min-height: 481px), (650px <= width < 70rem) and (pointer: fine) {
+    .main:has(> .journal-post .section-rail:not([hidden])) {
+        padding-inline-start: max(var(--gap), 36px);
+    }
+    .section-rail {
+        --rail-edge: 2px;
+        --rail-width: min(16rem, calc(100vw - 16px));
+        width: 32px;
+    }
+    .section-rail-panel::before {
+        box-shadow: 0 4px 22px rgb(0 0 0 / .18);
+    }
+    .section-rail-panel a {
+        min-height: 44px;
+        font-size: .875rem;
+    }
+    .section-rail-mark {
+        inset-inline-start: calc(3px + 5px * var(--rail-depth, 0));
+        width: calc(17px - 5px * var(--rail-depth, 0));
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .section-rail {
         --rail-duration: 0ms;
     }
+}
+
+
+/* PaperMod still owns the saved preference; the pill shows both choices. */
+button#theme-toggle {
+    --theme-cell: 23px;
+    position: relative;
+    isolation: isolate;
+    display: inline-grid;
+    grid-template-columns: repeat(2, var(--theme-cell));
+    align-items: center;
+    justify-items: center;
+    gap: 2px;
+    min-height: 30px;
+    padding: 2px;
+    margin-inline: 7px 4px;
+    border: 1px solid var(--tertiary);
+    border-radius: 999px;
+    background: var(--theme);
+    color: var(--secondary);
+    cursor: pointer;
+}
+button#theme-toggle::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: 3px;
+    inset-inline-start: 3px;
+    width: var(--theme-cell);
+    border-radius: 999px;
+    background: var(--tertiary);
+    background: color-mix(in srgb, var(--primary) 12%, var(--theme));
+    transition: transform 150ms cubic-bezier(.23, 1, .32, 1);
+}
+body.dark button#theme-toggle::before { transform: translateX(25px); }
+body button#theme-toggle :is(#sun, #moon) {
+    position: relative;
+    display: block;
+    width: 14px;
+    height: 14px;
+}
+button#theme-toggle #sun { grid-column: 1; grid-row: 1; }
+button#theme-toggle #moon { grid-column: 2; grid-row: 1; }
+body:not(.dark) button#theme-toggle #sun,
+body.dark button#theme-toggle #moon { color: var(--primary); }
+button#theme-toggle:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+    button#theme-toggle::before { transition: none; }
 }
