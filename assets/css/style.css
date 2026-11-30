@@ -102,7 +102,7 @@ body:not(.dark) {
 
 /* Optional title_icon on pages, posts and listing entries. */
 .page-title-with-icon {
-    --title-icon-size: 1em;
+    --title-icon-size: .8em;
     display: inline-grid;
     grid-template-columns: var(--title-icon-size) minmax(0, 1fr);
     align-items: start;
@@ -110,16 +110,29 @@ body:not(.dark) {
     max-width: 100%;
     vertical-align: top;
 }
-.post-title .page-title-with-icon,
-.page-header h1 .page-title-with-icon {
-    --title-icon-size: 1.14em;
-}
 .page-title-icon {
     width: var(--title-icon-size, 1em);
     height: var(--title-icon-size, 1em);
     object-fit: contain;
     border-radius: 22%;
-    margin: .06em 0 0;
+}
+.page-title-with-icon > .page-title-icon {
+    margin-block-start: max(0px, calc((1lh - var(--title-icon-size)) / 2));
+}
+.page-title-glyph { color: #486454; border-radius: 0; }
+.dark .page-title-glyph { color: #a7beac; }
+.page-title-corner {
+    --title-icon-size: .44em;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .65em;
+}
+.page-title-corner .page-title-icon {
+    flex: none;
+    margin-block-start: calc((1lh - var(--title-icon-size)) / 2);
 }
 .post-content img.page-title-icon-inline {
     display: inline-block;
@@ -172,7 +185,7 @@ body:not(.dark) {
     margin-block-end: clamp(1rem, 2.7vw, 1.5rem);
 }
 .post-single:not(.journal-post) > .toc {
-    width: min(100%, 33rem);
+    width: 100%;
     margin: 0 0 clamp(1.25rem, 3vw, 1.75rem);
     padding: .25rem .875rem;
     background: color-mix(in srgb, var(--theme) 63%, var(--code-bg));
@@ -212,10 +225,9 @@ body:not(.dark) {
 }
 
 .post-title .page-title-with-icon {
-    --title-icon-size: .94em;
-    column-gap: .38em;
+    --title-icon-size: .82em;
+    column-gap: .36em;
 }
-.post-title .page-title-icon { margin-block-start: .075em; }
 .post-description {
     max-width: 55ch;
     margin-block: .7rem;
@@ -262,15 +274,16 @@ body:not(.dark) {
 .post-content h5 { font-size: 1rem; }
 .post-content h6 { font-size: .9375rem; }
 
-.journal-post .post-content {
+.post-single .post-content {
     font-family: var(--site-serif);
     font-size: var(--type-prose);
     line-height: 1.68;
 }
-.journal-post :is(.post-content, .tomorrow-article) > :is(p, ol, ul, dl, blockquote) {
+.post-single :is(.post-content, .tomorrow-article) > :is(p, ol, ul, dl, blockquote) {
     max-width: 65ch;
 }
-.journal-post .tomorrow-article > p:first-of-type {
+.journal-post .tomorrow-article > p:first-of-type,
+.post-single:not(.journal-post) .post-content > p:first-child {
     font-size: clamp(1.1875rem, 2.5vw, 1.375rem);
     line-height: 1.55;
     color: var(--primary);
@@ -294,12 +307,15 @@ body:not(.dark) {
 .post-content .diagram-label { font-family: var(--site-sans); }
 
 /* Use the extra width for navigation and entries, not for longer prose lines. */
-.main:has(> .notebook-home, > .post-entry, > .archive-year, > .post-single:not(.journal-post)) {
+.main:has(> .notebook-home, > .post-entry, > .archive-year) {
     max-width: calc(var(--notebook-width) + var(--gap) * 2);
 }
 
 .notebook-mast {
     margin-block: clamp(2.1rem, 5.6vw, 3.85rem) clamp(1.9rem, 4.1vw, 2.75rem);
+}
+.notebook-mast:has(+ .notebook-utility) {
+    margin-block-end: clamp(1rem, 2.2vw, 1.35rem);
 }
 .notebook-mast h1 {
     margin: 0 0 .7rem;
