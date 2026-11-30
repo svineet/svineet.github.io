@@ -79,7 +79,7 @@ params:
   # home-info mode
   homeInfoParams:
     Title: "Hi, I'm Vineet"
-    Content: Engineer, builder, occasional founder. I make things with AI, write about consciousness and technology, and ride motorcycles. Currently building [Harness Bench](https://github.com/svineet/harness-bench) — an open-source workbench for agent evals.
+    Content: Engineer, builder, occasional founder. I make things with AI and ride motorcycles. Currently building [Harness Bench](https://github.com/svineet/harness-bench), an open-source workbench for agent evals, and **Tomorrow**, a personal AI companion that works across my Mac, Telegram, and a desk robot.
 
   socialIcons:
     - name: x
@@ -130,7 +130,7 @@ menu:
       weight: 4
     - identifier: CV
       name: CV
-      url: "/assets/CV.pdf"
+      url: "/assets/sai-vineet-cv.pdf"
       weight: 5
     - identifier: tags
       name: tags
